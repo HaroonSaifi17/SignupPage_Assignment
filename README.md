@@ -4,7 +4,7 @@
 
 A classroom signup flow that validates a form and displays profiles from MongoDB.
 
-![Signup and profile directory preview](screenshots/screenshot1.jpg)
+![Signup and profile directory preview](docs/preview.jpg)
 
 ## Getting started
 
