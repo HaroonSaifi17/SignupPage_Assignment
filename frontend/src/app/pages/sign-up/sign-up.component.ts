@@ -31,7 +31,7 @@ export class SignUpComponent {
   ngOnInit(): void {}
   nameValid(): void {
     const trimmedName = this.name.trim();
-    if (!/^[a-zA-Z\s]*$/.test(trimmedName)) {
+    if (!trimmedName || !/^[a-zA-Z\s]*$/.test(trimmedName)) {
       this.nameError = 'Invalid characters in name';
       this.valid = false;
     } else {
@@ -41,7 +41,7 @@ export class SignUpComponent {
   }
   mobileNumberValid(): void {
     const mobileNumber = this.mobileNumber;
-    if (!/^\d{10}$/.test(mobileNumber!.toString())) {
+    if (!/^\d{10}$/.test(String(mobileNumber ?? ''))) {
       this.mobileNumberError = 'Must be 10 digits long.';
       this.valid = false;
     } else {
@@ -86,14 +86,14 @@ export class SignUpComponent {
   }
 
   onSubmit(form: NgForm): void {
-    if (
-      this.valid &&
-      this.name !== ' ' &&
-      this.mobileNumber !== undefined &&
-      this.dateOfBirth !== '' &&
-      this.email !== '' &&
-      this.password !== ''
-    ) {
+    this.nameValid();
+    this.mobileNumberValid();
+    this.dateOfBirthValid();
+    this.emailValid();
+    this.passwordValid();
+    this.valid = ![this.nameError, this.mobileNumberError, this.dateOfBirthError,
+      this.emailError, this.passwordError].some(Boolean);
+    if (this.valid) {
       this.api.newUserPost(form.value).subscribe(
         (response) => {
           this.router.navigate(['/profile']);
@@ -102,9 +102,6 @@ export class SignUpComponent {
           console.error('Error updating data:', error);
         },
       );
-    } else {
-      this.mobileNumberValid();
-      this.nameValid();
     }
   }
 }

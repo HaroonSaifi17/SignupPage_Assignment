@@ -1,44 +1,23 @@
-# SignupPage Frontend Assignment
+# Signup and profile directory
 
-![Screenshot](screenshots/screenshot1.jpg)
+![Angular](https://img.shields.io/badge/Angular-17425B?style=flat) ![Express](https://img.shields.io/badge/Express-16685F?style=flat) ![MongoDB](https://img.shields.io/badge/MongoDB-474779?style=flat) ![Bun](https://img.shields.io/badge/Bun-774654?style=flat)
 
-![Screenshot](screenshots/screenshot2.jpg)
+A classroom signup flow that validates a form and displays profiles from MongoDB.
 
-## Installation
+![Signup and profile directory preview](screenshots/screenshot1.jpg)
 
-To get started, follow these steps:
+## Getting started
 
-1. Clone this repository to your local machine.
+Use Bun 1.5 and Node.js 20.19 for this Angular 17 project.
 
-```bash
-git clone https://github.com/haroonsaifi17/SignupPage_Assignment.git
-cd SignupPage_Assignment
+Set `DB_CONNECTION_URL` in `backend/.env` to a local MongoDB URI. The API uses port 8000. Open http://localhost:4200. Use synthetic data only. The profile directory is public and exposes contact information. New passwords are hashed with scrypt. Existing plaintext records need a separate reset or migration before use. The production frontend expects a same-origin `/api` route.
+
+```sh
+bun install --frozen-lockfile
+bun run setup
+bun run dev
 ```
 
-2. Install project dependencies using npm
+Run `bun run build` to create a production build.
 
-```bash
-npm install
-```
-
-## Usage
-
-To run the app, use the following command:
-
-```bash
-npm run dev
-```
-
-The client app will be accessible at [http://localhost:4200](http://localhost:4200).
-
-The server will be accessible at [http://localhost:4030](http://localhost:4030).
-
-
-### Contribution:
-
-Contributions are welcome! Feel free to submit pull requests or open issues for any suggestions, bug fixes, or improvements.
-
-### License:
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
+[License](LICENSE)
