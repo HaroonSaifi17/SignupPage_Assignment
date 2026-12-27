@@ -7,20 +7,20 @@
       </div>
       <form #f="ngForm" (ngSubmit)="onSubmit(f)" class="max-w-[400px]" ngNativeValidate>
         <label for="name">Name</label>
-        <input required [(ngModel)]="name" class="w-full bg-gray-100 rounded-sm p-3" type="text" name="name"
+        <input required [(ngModel)]="name" class="w-full bg-gray-100 rounded-sm p-3" type="text" id="name" name="name"
           placeholder="Abhisek Gupta" (input)="nameValid()" />
         <p class="mb-4 text-red-600">{{ nameError }}</p>
         <label for="mobileNumber">Mobile Number</label>
         <input required [(ngModel)]="mobileNumber" class="w-full bg-gray-100 rounded-sm p-3" type="number"
-          name="mobileNumber" (input)="mobileNumberValid()" placeholder="999988XXXX" />
+          id="mobileNumber" name="mobileNumber" (input)="mobileNumberValid()" placeholder="999988XXXX" />
         <p class="mb-6 text-red-600">{{ mobileNumberError }}</p>
         <label for="email">Email</label>
-        <input required [(ngModel)]="email" class="w-full bg-gray-100 rounded-sm p-3" type="text" name="email"
+        <input required [(ngModel)]="email" class="w-full bg-gray-100 rounded-sm p-3" type="text" id="email" name="email"
           (input)="emailValid()" placeholder="example@gmail.com" />
         <p class="mb-6 text-red-600">{{ emailError }}</p>
-        <label for="password">Passsword</label>
-        <input required [(ngModel)]="password" class="w-full bg-gray-100 rounded-sm p-3" type="password" name="password"
-          (input)="passwordValid()" placeholder="SecretPasssword" />
+        <label for="password">Password</label>
+        <input required [(ngModel)]="password" class="w-full bg-gray-100 rounded-sm p-3" type="password" autocomplete="new-password" minlength="8" id="password" name="password"
+          (input)="passwordValid()" placeholder="At least 8 characters" />
         <p class="mb-6 text-red-600">{{ passwordError }}</p>
         <label for="dateOfBirth">Date Of Birth</label>
         <div class="relative">
@@ -28,7 +28,7 @@
             DD/MM/YYYY
           </div>
           <input required [(ngModel)]="dateOfBirth" class="w-full bg-gray-100 rounded-sm p-3" type="date"
-            name="dateOfBirth" (input)="dateOfBirthValid()" />
+            id="dateOfBirth" name="dateOfBirth" (input)="dateOfBirthValid()" />
           <p class="mb-6 text-red-600">{{ dateOfBirthError }}</p>
         </div>
         <button type="submit" class="p-3 text-white w-full bg-blue-500 hover:bg-blue-600 mt-6 rounded-md">

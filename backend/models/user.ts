@@ -13,7 +13,7 @@ const userSchema = new Schema<User>({
   mobileNumber: { type: String, required: true },
   dateOfBirth: { type: String, required: true },
   email: { type: String, required: true },
-  password: { type: String, required: true },
+  password: { type: String, required: true, select: false },
 });
 
 const UserModel = mongoose.model<User>("User", userSchema);

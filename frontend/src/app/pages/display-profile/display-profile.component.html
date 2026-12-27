@@ -1,7 +1,7 @@
 <app-navbar></app-navbar>
 <div class="bg-slate-100">
   <div class="mx-auto px-[5vw] py-10 max-w-screen-2xl">
-    <h2 class="text-2xl font-semibold my-4">Users Profile</h2>
+    <h2 class="text-2xl font-semibold my-4">User profiles</h2>
     <div class="flex gap-8 flex-wrap justify-center items-center" *ngIf="users$ | async as users">
       <div class="flex p-4 gap-4 bg-white justify-center items-center rounded-3xl shadow1" *ngFor="let user of users">
         <div class="min-w-[60px] max-w-[150px]">
@@ -11,7 +11,7 @@
           <p class="text-xl font-semibold -mb-2 text-black">{{ user.name }}</p>
           <div class="inline-block h-[2px] w-full rounded-full bg-black"></div>
           <p>
-            <span class="text-black font-semibold">Numer: </span>{{ user.mobileNumber }}
+            <span class="text-black font-semibold">Number: </span>{{ user.mobileNumber }}
           </p>
           <p>
             <span class="text-black font-semibold">Date Of Birth:</span>
